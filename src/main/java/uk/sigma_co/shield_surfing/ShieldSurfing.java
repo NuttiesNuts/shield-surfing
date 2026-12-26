@@ -42,6 +42,7 @@ public class ShieldSurfing implements ModInitializer {
 		SurfingDataAttachmentTypes.initialize();
 		ShieldSurfingItems.initialize();
 		ShieldSurfingPackets.initialize();
+		ShieldSurfingSounds.initialize();
 
 		EntityTrackingEvents.START_TRACKING.register((trackedEntity, entity) -> {
 			if(entity instanceof ServerPlayer tracker && trackedEntity instanceof Player target) SurfPhysics.startTracking(tracker, target);
