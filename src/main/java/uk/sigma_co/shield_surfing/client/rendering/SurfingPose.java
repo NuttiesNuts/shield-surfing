@@ -66,6 +66,7 @@ public final class SurfingPose {
         m.rightLeg.setRotation(legRot, 0, LEG_SPLAY);
         m.leftLeg.setPos(hipX, hipY, hipZ);
         m.leftLeg.setRotation(legRot, 0, -LEG_SPLAY);
+		m.root().y -= 1;
     }
 
     private static void aim(ModelPart arm, float w, float x, float y, float z) {

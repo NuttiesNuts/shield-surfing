@@ -30,14 +30,7 @@ public class LivingEntityRendererMixin {
 		SurfableRenderData.Ride r = shield_surfing$ride(state);
 		if (r == null) return;
 		pose.pushPose();
-		pose.translate(0, r.offsetY(), 0);
-		pose.rotate(r.tilt());
-		float yaw = r.yaw();
-		pose.rotate(new Quaternionf().rotationAxis(r.lean() * Mth.DEG_TO_RAD, -Mth.sin(yaw), 0, Mth.cos(yaw)));
-		if (r.flip() == 0 && r.spin() == 0) return;
-		pose.translate(0, SurfableBodyTransform.TRICK_PIVOT, 0);
-		pose.rotate(SurfableBodyTransform.trickRotation(r.flip(), r.spin(), yaw));
-		pose.translate(0, -SurfableBodyTransform.TRICK_PIVOT, 0);
+		SurfableBodyTransform.apply(pose, r);
 	}
 
 

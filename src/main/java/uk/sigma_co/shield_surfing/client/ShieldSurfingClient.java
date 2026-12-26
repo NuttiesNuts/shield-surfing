@@ -7,8 +7,10 @@ import fuzs.forgeconfigapiport.fabric.neoforge.client.gui.ConfigurationScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import uk.sigma_co.shield_surfing.ShieldSurfing;
+import uk.sigma_co.shield_surfing.client.rendering.FirstPersonRenderer;
 import uk.sigma_co.shield_surfing.client.rendering.SurfableLayer;
 import uk.sigma_co.shield_surfing.client.sound.ShieldSurfingSoundManager;
 import uk.sigma_co.shield_surfing.config.ShieldSurfingClientConfig;
@@ -27,5 +29,6 @@ public class ShieldSurfingClient implements ClientModInitializer {
 		});
 
 		ClientTickEvents.END_CLIENT_TICK.register((client) -> ShieldSurfingSoundManager.tick());
+		LevelRenderEvents.COLLECT_SUBMITS.register((context) -> FirstPersonRenderer.submit(context));
 	}
 }

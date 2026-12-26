@@ -17,8 +17,7 @@ import uk.sigma_co.shield_surfing.physics.SurfState;
 import uk.sigma_co.shield_surfing.util.MthUtil;
 
 public record SurfableRenderData(ItemStackRenderState boardItem, Ride ride) {
-	public static final RenderStateDataKey<SurfableRenderData> KEY =
-		RenderStateDataKey.create(() -> "shield_surfing:surfable");
+	public static final RenderStateDataKey<SurfableRenderData> KEY = RenderStateDataKey.create(() -> "shield_surfing:surfable");
 
 	public static boolean isSurfableItem(ItemStack stack) {
 		return !stack.isEmpty() && stack.is(ShieldSurfingTags.SURFABLE_ITEMS);

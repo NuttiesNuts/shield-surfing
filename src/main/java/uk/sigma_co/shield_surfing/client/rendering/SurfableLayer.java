@@ -14,6 +14,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import uk.sigma_co.shield_surfing.client.model.SurfableBodyTransform;
+import uk.sigma_co.shield_surfing.physics.SurfPhysics;
 
 public class SurfableLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
@@ -28,9 +30,7 @@ public class SurfableLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
 		pose.pushPose();
 		applyBoard(pose, getParentModel());
-		pose.rotate(Axis.XP.rotationDegrees(90));
-		Vector3f scale  = new Vector3f(1.5f);
-		pose.scale(scale.x, scale.y, scale.z);
+		SurfableBodyTransform.applyModel(pose);
 		data.boardItem().submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		pose.popPose();
 	}
