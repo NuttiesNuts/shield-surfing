@@ -1,0 +1,69 @@
+{
+	"surf.glide": {
+		"subtitle": "subtitles.shield_surfing.surf.glide",
+		"sounds": [
+			{
+				"name": "shield_surfing:surf_glide",
+				"stream": true
+			}
+		]
+	},
+	"surf.carve": {
+		"subtitle": "subtitles.shield_surfing.surf.carve",
+		"sounds": [
+			"shield_surfing:surf_glide"
+		]
+	},
+	"surf.ice": {
+		"subtitle": "subtitles.shield_surfing.surf.ice",
+		"sounds": [
+			{
+				"name": "shield_surfing:surf_ice",
+				"stream": true
+			}
+		]
+	},
+	"surf.brake": {
+		"subtitle": "subtitles.shield_surfing.surf.brake",
+		"sounds": [
+			"shield_surfing:surf_brake"
+		]
+	},
+	"surf.wind": {
+		"sounds": [
+			"minecraft:item/elytra/elytra_loop"
+		]
+	},
+	"surf.push": {
+		"subtitle": "subtitles.shield_surfing.surf.push",
+		"sounds": [
+			"minecraft:step/snow1",
+			"minecraft:step/snow2",
+			"minecraft:step/snow3",
+			"minecraft:step/snow4"
+		]
+	},
+	"surf.land": {
+		"subtitle": "subtitles.shield_surfing.surf.land",
+		"sounds": [
+			{
+				"name": "minecraft:step/snow1",
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:step/snow2",
+				"pitch": 0.7
+			},
+			{
+				"name": "minecraft:step/snow3",
+				"pitch": 0.7
+			}
+		]
+	},
+	"surf.crash": {
+		"subtitle": "subtitles.shield_surfing.surf.crash",
+		"sounds": [
+			"shield_surfing:surf_crash"
+		]
+	}
+}
