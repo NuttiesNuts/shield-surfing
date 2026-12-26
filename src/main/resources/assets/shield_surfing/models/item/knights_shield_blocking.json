@@ -1,0 +1,30 @@
+{
+	"format_version": "26.3",
+	"credit": "Nutties",
+	"parent": "shield_surfing:item/knights_shield_template",
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [43, 165, 0],
+			"translation": [-4.99, 12.5, -2]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [43, -180, 0],
+			"translation": [7.51, 10.25, -1]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, -180, 0],
+			"translation": [-15, 4.25, -12],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -180, 0],
+			"translation": [5, 4.25, -9],
+			"scale": [1.25, 1.25, 1.25]
+		},
+		"gui": {
+			"rotation": [24, -45, -5],
+			"translation": [-0.5, 0.75, 0],
+			"scale": [0.84, 0.81, 0.96]
+		}
+	}
+}
