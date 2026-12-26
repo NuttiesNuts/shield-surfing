@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "uk.sigma_co.shield_surfing.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "PowderSnowBlockMixin"
+  ],
+  "client": [
+    "client.AvatarRendererMixin",
+    "client.CameraMixin",
+    "client.ElytraLayerMixin",
+    "client.HumanoidModelMixin",
+    "client.HumanoidRenderStateMixin",
+    "client.KeyboardInputMixin",
+    "client.LivingEntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+	}
+}
