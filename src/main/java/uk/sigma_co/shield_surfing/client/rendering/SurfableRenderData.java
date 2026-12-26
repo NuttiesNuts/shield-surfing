@@ -1,0 +1,70 @@
+package uk.sigma_co.shield_surfing.client.rendering;
+
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+import uk.sigma_co.shield_surfing.ShieldSurfingTags;
+import uk.sigma_co.shield_surfing.config.ShieldSurfingClientConfig;
+import uk.sigma_co.shield_surfing.physics.SurfPhysics;
+import uk.sigma_co.shield_surfing.physics.SurfState;
+import uk.sigma_co.shield_surfing.util.MthUtil;
+
+public record SurfableRenderData(ItemStackRenderState boardItem, Ride ride) {
+	public static final RenderStateDataKey<SurfableRenderData> KEY =
+		RenderStateDataKey.create(() -> "shield_surfing:surfable");
+
+	public static boolean isSurfableItem(ItemStack stack) {
+		return !stack.isEmpty() && stack.is(ShieldSurfingTags.SURFABLE_ITEMS);
+	}
+
+	public static SurfableRenderData extract(Player player, float partialTick) {
+		SurfState state = SurfPhysics.state(player);
+		ItemStack offHand = player.getOffhandItem();
+		if (!state.isActive() || !isSurfableItem(offHand)) return null;
+
+		ItemStackRenderState boardItem = new ItemStackRenderState();
+		Minecraft.getInstance().getItemModelResolver().updateForLiving(boardItem, offHand, ItemDisplayContext.FIXED, player);
+
+		return new SurfableRenderData(boardItem, ride(state, partialTick));
+	}
+
+	private static Ride ride(SurfState state, float pt) {
+		float air = state.getAirAnim(pt);
+		float ground = 1 - air;
+		float yaw = state.getHeading(pt) * Mth.DEG_TO_RAD;
+		Vec3 normal = state.getNormal(pt);
+
+		double slopeSide = -normal.x * Mth.cos(yaw) - normal.z * Mth.sin(yaw);
+		float slope = -(float) Math.asin(MthUtil.clamp(slopeSide, -1, 1)) / (Mth.PI / 4) * ShieldSurfingClientConfig.SLOPE_LEAN.get().floatValue();
+		float curve = ground * MthUtil.clamp(state.getTurnAnim(pt) + slope, -1, 1);
+
+		Vector3f up = new Vector3f(0, 1, 0);
+		Vector3f aligned = up.lerp(normal.toVector3f(), ShieldSurfingClientConfig.SLOPE_ALIGNMENT.get().floatValue(), new Vector3f()).normalize();
+		float max = ShieldSurfingClientConfig.MAX_LEAN_ANGLE.get().floatValue();
+		float lean = MthUtil.clamp(state.getLean(pt) * ShieldSurfingClientConfig.LEAN_MULTIPLIER.get().floatValue(), -max, max);
+
+		return new Ride(
+			air,
+			Mth.abs(state.getFlipAnim(pt)),
+			state.getSpinAnim(pt),
+			state.getTuckAnim(pt) * ground,
+			Math.max(state.getPlowAnim(pt), Mth.abs(state.getSideAnim(pt))) * ground,
+			curve,
+			state.getVisualOffset(pt) + state.getRenderLift(pt),
+			new Quaternionf().rotationTo(up, aligned),
+			lean,
+			yaw,
+			state.getFlip(pt),
+			state.getSpin(pt));
+	}
+
+	public record Ride(float air, float flipAnim, float spinAnim, float tuck, float brake, float curve, float offsetY, Quaternionf tilt, float lean, float yaw, float flip, float spin) {
+	}
+}
