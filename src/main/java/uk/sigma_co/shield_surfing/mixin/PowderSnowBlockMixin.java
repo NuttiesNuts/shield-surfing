@@ -18,7 +18,7 @@ import uk.sigma_co.shield_surfing.physics.SurfPhysics;
 @Mixin(PowderSnowBlock.class)
 public class PowderSnowBlockMixin {
 	@Inject(method = "getCollisionShape", at = @At("HEAD"), cancellable = true)
-	private void carver$holdSkiers(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> cir) {
+	private void shield_surfing$holdSkiers(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> cir) {
 		if(!(context instanceof EntityCollisionContext entityContext) || !(entityContext.getEntity() instanceof Player player)) return;
 		if(SurfPhysics.isWearingSurfable(player) && player.getY() > pos.getY() - 1.0E-5) cir.setReturnValue(Shapes.block());
 	}

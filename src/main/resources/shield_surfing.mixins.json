@@ -14,6 +14,7 @@
     "client.ElytraLayerMixin",
     "client.HumanoidModelMixin",
     "client.HumanoidRenderStateMixin",
+	  "client.FirstPersonHandsAndItemsRendererMixin",
     "client.KeyboardInputMixin",
     "client.LivingEntityRendererMixin"
   ],

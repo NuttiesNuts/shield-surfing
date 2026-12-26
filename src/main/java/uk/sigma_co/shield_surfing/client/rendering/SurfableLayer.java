@@ -11,14 +11,11 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import uk.sigma_co.shield_surfing.client.model.SurfableBodyTransform;
-import uk.sigma_co.shield_surfing.physics.SurfPhysics;
 
 public class SurfableLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
-
 	public SurfableLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
 		super(parent);
 	}

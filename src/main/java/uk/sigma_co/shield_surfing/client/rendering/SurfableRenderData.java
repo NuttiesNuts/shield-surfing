@@ -34,34 +34,34 @@ public record SurfableRenderData(ItemStackRenderState boardItem, Ride ride) {
 		return new SurfableRenderData(boardItem, ride(state, partialTick));
 	}
 
-	private static Ride ride(SurfState state, float pt) {
-		float air = state.getAirAnim(pt);
+	private static Ride ride(SurfState state, float partialTick) {
+		float air = state.getAirAnim(partialTick);
 		float ground = 1 - air;
-		float yaw = state.getHeading(pt) * Mth.DEG_TO_RAD;
-		Vec3 normal = state.getNormal(pt);
+		float yaw = state.getHeading(partialTick) * Mth.DEG_TO_RAD;
+		Vec3 normal = state.getNormal(partialTick);
 
 		double slopeSide = -normal.x * Mth.cos(yaw) - normal.z * Mth.sin(yaw);
 		float slope = -(float) Math.asin(MthUtil.clamp(slopeSide, -1, 1)) / (Mth.PI / 4) * ShieldSurfingClientConfig.SLOPE_LEAN.get().floatValue();
-		float curve = ground * MthUtil.clamp(state.getTurnAnim(pt) + slope, -1, 1);
+		float curve = ground * MthUtil.clamp(state.getTurnAnim(partialTick) + slope, -1, 1);
 
 		Vector3f up = new Vector3f(0, 1, 0);
 		Vector3f aligned = up.lerp(normal.toVector3f(), ShieldSurfingClientConfig.SLOPE_ALIGNMENT.get().floatValue(), new Vector3f()).normalize();
 		float max = ShieldSurfingClientConfig.MAX_LEAN_ANGLE.get().floatValue();
-		float lean = MthUtil.clamp(state.getLean(pt) * ShieldSurfingClientConfig.LEAN_MULTIPLIER.get().floatValue(), -max, max);
+		float lean = MthUtil.clamp(state.getLean(partialTick) * ShieldSurfingClientConfig.LEAN_MULTIPLIER.get().floatValue(), -max, max);
 
 		return new Ride(
 			air,
-			Mth.abs(state.getFlipAnim(pt)),
-			state.getSpinAnim(pt),
-			state.getTuckAnim(pt) * ground,
-			Math.max(state.getPlowAnim(pt), Mth.abs(state.getSideAnim(pt))) * ground,
+			Mth.abs(state.getFlipAnim(partialTick)),
+			state.getSpinAnim(partialTick),
+			state.getTuckAnim(partialTick) * ground,
+			Math.max(state.getPlowAnim(partialTick), Mth.abs(state.getSideAnim(partialTick))) * ground,
 			curve,
-			state.getVisualOffset(pt) + state.getRenderLift(pt),
+			state.getVisualOffset(partialTick) + state.getRenderLift(partialTick),
 			new Quaternionf().rotationTo(up, aligned),
 			lean,
 			yaw,
-			state.getFlip(pt),
-			state.getSpin(pt));
+			state.getFlip(partialTick),
+			state.getSpin(partialTick));
 	}
 
 	public record Ride(float air, float flipAnim, float spinAnim, float tuck, float brake, float curve, float offsetY, Quaternionf tilt, float lean, float yaw, float flip, float spin) {

@@ -5,13 +5,9 @@ import com.mojang.math.Axis;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import uk.sigma_co.shield_surfing.client.rendering.SurfableRenderData;
-import uk.sigma_co.shield_surfing.config.ShieldSurfingClientConfig;
-import uk.sigma_co.shield_surfing.physics.SurfState;
-import uk.sigma_co.shield_surfing.util.MthUtil;
 
 public class SurfableBodyTransform {
 	private static final float MODEL_SCALE = 1.25f;
@@ -38,9 +34,6 @@ public class SurfableBodyTransform {
 	}
 
 	public static void applyModel(PoseStack poseStack, float bodyRot) { // used in 1st person
-//		float scale = player.getScale();
-//		poseStack.scale(scale, scale, scale);
-
 		poseStack.rotate(Axis.XP.rotationDegrees(-90));
 		poseStack.rotate(Axis.ZP.rotationDegrees(-90 - bodyRot));
 		poseStack.rotate(Axis.YP.rotationDegrees(180));

@@ -8,20 +8,18 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
-import org.jetbrains.annotations.NotNullByDefault;
 
 import java.util.List;
 import java.util.Optional;
 
-@NotNullByDefault
 public class KnightsShieldItem extends SurfItem {
 	public static final int DURABILITY = 512;
 
 	public KnightsShieldItem(Properties properties) {
 		super(properties.
 			durability(DURABILITY)
-			.component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
-			.repairable(ItemTags.WOODEN_TOOL_MATERIALS)
+			//.component(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY)
+			.repairable(ItemTags.IRON_TOOL_MATERIALS)
 			.equippableUnswappable(EquipmentSlot.OFFHAND)
 			.dispensed(DispenseBehaviorIds.EQUIPMENT)
 			.delayedComponent(
