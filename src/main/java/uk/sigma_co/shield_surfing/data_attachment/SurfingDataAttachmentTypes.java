@@ -10,7 +10,7 @@ public class SurfingDataAttachmentTypes {
 	public static final AttachmentType<SurfState> SURF_STATE = AttachmentRegistry.create(
 		ShieldSurfing.id("surf_state"),
 		builder -> builder
-		.initializer(SurfState::new) // The default value of the Attachment, if one has not been set.
+		.initializer(SurfState::new)
 	);
 
 	public static void initialize(){}

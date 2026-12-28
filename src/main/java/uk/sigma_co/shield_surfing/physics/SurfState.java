@@ -25,6 +25,7 @@ public class SurfState {
 
 
 	boolean active;
+	boolean wantsToSurf = false;
 	float heading;
 	float headingO;
 	float targetHeading;
@@ -119,6 +120,14 @@ public class SurfState {
 
 	public boolean isActive() {
 		return active;
+	}
+
+	public boolean wantsToSurf() {
+		return wantsToSurf;
+	}
+
+	public boolean setWantsToSurf(boolean wantsToSurf) {
+		return this.wantsToSurf = wantsToSurf;
 	}
 
 	public float getHeading(float partialTick) {

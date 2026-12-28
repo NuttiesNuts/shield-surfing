@@ -20,6 +20,8 @@ public class ShieldSurfingClientConfig {
 	public static final ModConfigSpec.IntValue TRAIL_DURATION;
 	public static final ModConfigSpec.IntValue TRAIL_MAX_CELLS;
 
+	public static final ModConfigSpec.EnumValue<KeybindType> KEYBIND_TYPE;
+
 	static {
 		var builder = new ModConfigSpec.Builder();
 
@@ -49,7 +51,15 @@ public class ShieldSurfingClientConfig {
 		TRAIL_MAX_CELLS = builder.comment("Maximum amount of block faces holding trails at once, the oldest are removed first").defineInRange("trailMaxCells", 8192, 256, 16384);
 		builder.pop();
 
+		builder.push("keybinds");
+		KEYBIND_TYPE = builder.comment("Type of keybind: TOGGLE or HOLD").defineEnum("keybindType", KeybindType.HOLD);
+
 		SPEC = builder.build();
+	}
+
+	public enum KeybindType {
+		TOGGLE,
+		HOLD
 	}
 
 	private ShieldSurfingClientConfig() {}

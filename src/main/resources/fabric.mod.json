@@ -33,7 +33,8 @@
 			"uk.sigma_co.shield_surfing.ShieldSurfing"
 		],
 		"client": [
-			"uk.sigma_co.shield_surfing.client.ShieldSurfingClient"
+			"uk.sigma_co.shield_surfing.client.ShieldSurfingClient",
+			"uk.sigma_co.shield_surfing.keymapping.ShieldSurfingKeyMappingsClient"
 		],
 		"fabric-datagen": [
 			"uk.sigma_co.shield_surfing.client.datagen.ShieldSurfingDataGenerator"

@@ -81,10 +81,8 @@ public class SurfPhysics {
 		return isWearingSurfable(player) ? heading + SNOWBOARD_STANCE : heading;
 	}
 
-	public static boolean isSurfing(Player player) {
-		return isWearingSurfable(player)
-			&& player.isBlocking()
-			&& player.isAlive()
+	public static boolean canSurf(Player player){
+		return player.isAlive()
 			&& !player.isSpectator()
 			&& !player.getAbilities().flying
 			&& !player.isPassenger()
@@ -94,6 +92,10 @@ public class SurfPhysics {
 			&& !player.isInLava()
 			&& !player.isSleeping()
 			&& !player.onClimbable();
+	}
+
+	public static boolean isSurfing(Player player) {
+		return isWearingSurfable(player) && canSurf(player) && state(player).wantsToSurf;
 	}
 
 	public static void tick(Player player) {
@@ -242,7 +244,7 @@ public class SurfPhysics {
 
 		int amount = (int) state.wearProgress;
 		state.wearProgress -= amount;
-		player.getItemBySlot(EquipmentSlot.FEET).hurtAndBreak(amount, player, EquipmentSlot.FEET);
+		player.getItemBySlot(EquipmentSlot.OFFHAND).hurtAndBreak(amount, player, EquipmentSlot.OFFHAND);
 	}
 
 	private static void detectCrash(SurfState state, Vec3 before, Vec3 after) {
@@ -298,7 +300,7 @@ public class SurfPhysics {
 			Math.min(1, 0.4f + damage / 10), pitch * (0.9f + player.getRandom().nextFloat() * 0.2f));
 
 		int skiDamage = Mth.ceil(damage * ShieldSurfingConfig.CRASH_WEAR.get());
-		if(skiDamage > 0) player.getItemBySlot(EquipmentSlot.FEET).hurtAndBreak(skiDamage, player, EquipmentSlot.FEET);
+		if(skiDamage > 0) player.getItemBySlot(EquipmentSlot.OFFHAND).hurtAndBreak(skiDamage, player, EquipmentSlot.OFFHAND);
 	}
 
 	private static boolean cleanLanding(SurfState state, SurfSurface surface) {
