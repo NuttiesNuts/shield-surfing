@@ -19,6 +19,5 @@ public class HumanoidModelMixin {
 		if (data != null) {
 			SurfingPose.ride((HumanoidModel<?>) (Object) this, data.ride());
 		}
-		//TODO, fly pose for Reliable Gliders gliding
     }
 }

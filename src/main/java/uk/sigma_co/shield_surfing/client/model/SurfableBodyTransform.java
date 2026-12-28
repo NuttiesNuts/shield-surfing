@@ -34,21 +34,17 @@ public class SurfableBodyTransform {
 	}
 
 	public static void applyModel(PoseStack poseStack, float bodyRot) { // used in 1st person
-		poseStack.rotate(Axis.XP.rotationDegrees(-90));
-		poseStack.rotate(Axis.ZP.rotationDegrees(-90 - bodyRot));
-		poseStack.rotate(Axis.YP.rotationDegrees(180));
-		poseStack.translate(0.625,-1.5,0.5); //offset
+		poseStack.rotate(Axis.YP.rotationDegrees(-90 - bodyRot));
+		poseStack.translate(0,-1.8,0.25); //offset
 		Vector3f modelScale  = new Vector3f(MODEL_SCALE);
 		poseStack.scale(modelScale.x, modelScale.y, modelScale.z);
 	}
 	public static void applyModel(PoseStack poseStack) {
 //		float scale = player.getScale();
 //		poseStack.scale(scale, scale, scale);
-
-		poseStack.rotate(Axis.XP.rotationDegrees(90));
-		poseStack.rotate(Axis.ZP.rotationDegrees(-90));
-		poseStack.rotate(Axis.YP.rotationDegrees(180));
-		poseStack.translate(0.7,0.5,0.5); //offset
+		poseStack.rotate(Axis.ZP.rotationDegrees(-180));
+		poseStack.rotate(Axis.YP.rotationDegrees(90));
+		poseStack.translate(-0.05,0,0.2); //offset
 		Vector3f modelScale  = new Vector3f(MODEL_SCALE);
 		poseStack.scale(modelScale.x, modelScale.y, modelScale.z);
 	}

@@ -1,7 +1,7 @@
 {
 	"format_version": "26.3",
 	"credit": "Nutties",
-	"parent": "shield_surfing:item/knights_shield_template",
+	"parent": "shield_surfing:item/knights_shield",
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [43, 165, 0],

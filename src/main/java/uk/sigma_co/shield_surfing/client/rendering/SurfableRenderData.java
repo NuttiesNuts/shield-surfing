@@ -3,6 +3,8 @@ package uk.sigma_co.shield_surfing.client.rendering;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -10,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+import uk.sigma_co.shield_surfing.ShieldSurfing;
 import uk.sigma_co.shield_surfing.ShieldSurfingTags;
 import uk.sigma_co.shield_surfing.config.ShieldSurfingClientConfig;
 import uk.sigma_co.shield_surfing.physics.SurfPhysics;
@@ -25,11 +28,16 @@ public record SurfableRenderData(ItemStackRenderState boardItem, Ride ride) {
 
 	public static SurfableRenderData extract(Player player, float partialTick) {
 		SurfState state = SurfPhysics.state(player);
-		ItemStack offHand = player.getOffhandItem();
-		if (!state.isActive() || !isSurfableItem(offHand)) return null;
+		ItemStack offHandStack = player.getOffhandItem();
+		ItemStack offHandCopyStack = offHandStack.copy();
+		if (!state.isActive() || !isSurfableItem(offHandStack)) return null;
+
+		if (offHandCopyStack.has(DataComponents.ITEM_MODEL)){
+			offHandCopyStack.set(DataComponents.ITEM_MODEL, ShieldSurfing.id(BuiltInRegistries.ITEM.getKey(offHandCopyStack.getItem()).getPath() + "_surfing"));
+		}
 
 		ItemStackRenderState boardItem = new ItemStackRenderState();
-		Minecraft.getInstance().getItemModelResolver().updateForLiving(boardItem, offHand, ItemDisplayContext.FIXED, player);
+		Minecraft.getInstance().getItemModelResolver().updateForLiving(boardItem, offHandCopyStack, ItemDisplayContext.FIXED, player);
 
 		return new SurfableRenderData(boardItem, ride(state, partialTick));
 	}

@@ -8,7 +8,6 @@ import uk.sigma_co.shield_surfing.ShieldSurfing;
 
 public class ShieldSurfingSounds {
 	private ShieldSurfingSounds() {}
-
 	public static final SoundEvent SURF_GLIDE = registerSound("surf.glide");
 	public static final SoundEvent SURF_CARVE = registerSound("surf.carve");
 	public static final SoundEvent SURF_ICE = registerSound("surf.ice");
