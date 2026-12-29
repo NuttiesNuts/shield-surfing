@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import uk.sigma_co.shield_surfing.ShieldSurfingTags;
-import uk.sigma_co.shield_surfing.client.rendering.SurfableRenderData;
 import uk.sigma_co.shield_surfing.physics.SurfPhysics;
 
 @Mixin(FirstPersonHandsAndItemsRenderer.class)

@@ -14,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import uk.sigma_co.shield_surfing.client.rendering.SurfableRenderData;
 import uk.sigma_co.shield_surfing.data_attachment.SurfingDataAttachmentTypes;
-import uk.sigma_co.shield_surfing.physics.SurfPhysics;
 import uk.sigma_co.shield_surfing.physics.SurfStateAccess;
 
 @Mixin(AvatarRenderer.class)
