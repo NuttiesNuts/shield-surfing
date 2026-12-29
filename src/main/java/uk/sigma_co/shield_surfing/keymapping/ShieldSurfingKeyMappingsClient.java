@@ -40,7 +40,7 @@ public class ShieldSurfingKeyMappingsClient implements ClientModInitializer {
 				}
 			}
 
-			if (client.player.getAbilities().flying) {
+			if (!SurfPhysics.canSurf(client .player)) {
 				wants = false;
 			}
 

@@ -44,7 +44,7 @@ public class SurfableBodyTransform {
 //		poseStack.scale(scale, scale, scale);
 		poseStack.rotate(Axis.ZP.rotationDegrees(-180));
 		poseStack.rotate(Axis.YP.rotationDegrees(90));
-		poseStack.translate(-0.05,0,0.2); //offset
+		poseStack.translate(-0.05,0.005,0.2); //offset
 		Vector3f modelScale  = new Vector3f(MODEL_SCALE);
 		poseStack.scale(modelScale.x, modelScale.y, modelScale.z);
 	}

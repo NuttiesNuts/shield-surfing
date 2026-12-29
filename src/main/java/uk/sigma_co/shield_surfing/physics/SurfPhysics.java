@@ -91,11 +91,12 @@ public class SurfPhysics {
 			&& !player.isInWater()
 			&& !player.isInLava()
 			&& !player.isSleeping()
-			&& !player.onClimbable();
+			&& !player.onClimbable()
+			&& isWearingSurfable(player);
 	}
 
 	public static boolean isSurfing(Player player) {
-		return isWearingSurfable(player) && canSurf(player) && state(player).wantsToSurf;
+		return canSurf(player) && state(player).wantsToSurf;
 	}
 
 	public static void tick(Player player) {
