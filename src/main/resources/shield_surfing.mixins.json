@@ -11,10 +11,11 @@
   "client": [
     "client.AvatarRendererMixin",
     "client.CameraMixin",
+    "client.CapeLayerMixin",
     "client.ElytraLayerMixin",
+    "client.FirstPersonHandsAndItemsRendererMixin",
     "client.HumanoidModelMixin",
     "client.HumanoidRenderStateMixin",
-	  "client.FirstPersonHandsAndItemsRendererMixin",
     "client.KeyboardInputMixin",
     "client.LivingEntityRendererMixin"
   ],
