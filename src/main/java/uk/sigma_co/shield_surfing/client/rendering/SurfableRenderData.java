@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -32,8 +33,17 @@ public record SurfableRenderData(ItemStackRenderState boardItem, Ride ride) {
 		ItemStack offHandCopyStack = offHandStack.copy();
 		if (!state.isActive() || !isSurfableItem(offHandStack)) return null;
 
-		if (offHandCopyStack.has(DataComponents.ITEM_MODEL)){
-			offHandCopyStack.set(DataComponents.ITEM_MODEL, ShieldSurfing.id(BuiltInRegistries.ITEM.getKey(offHandCopyStack.getItem()).getPath() + "_surfing"));
+		Identifier model = offHandCopyStack.get(DataComponents.ITEM_MODEL);
+
+		if (model != null){
+			String path = model.getPath();
+			String prefix = "_surfing";
+			String surfingModelPath = path + prefix;
+
+			boolean surfingModelExists = Minecraft.getInstance().getResourceManager().getResource(Identifier.fromNamespaceAndPath(model.getNamespace(), "items/" + surfingModelPath + ".json")).isPresent();
+			if (surfingModelExists) {
+				offHandCopyStack.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(model.getNamespace(), surfingModelPath));
+			}
 		}
 
 		ItemStackRenderState boardItem = new ItemStackRenderState();
