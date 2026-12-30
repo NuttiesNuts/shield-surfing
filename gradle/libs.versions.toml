@@ -1,5 +1,5 @@
 [versions]
-loom = "1.19.+"
+loom = "1.20-SNAPSHOT"
 mod-publish = "1.1.0"
 
 minecraft = "26.4.1"

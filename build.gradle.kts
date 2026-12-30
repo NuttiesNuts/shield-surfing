@@ -18,6 +18,12 @@ fabricApi {
 	}
 }
 
+loom {
+	runConfigs.named("client") {
+		programArguments.addAll("--username=NuttiesNuts", "--uuid=bbc525ae-91d0-44cc-b706-656b56e75a04")
+	}
+}
+
 repositories {
 	exclusiveContent {
 		// Modrinth Maven - see: https://support.modrinth.com/en/articles/8801191-modrinth-maven
