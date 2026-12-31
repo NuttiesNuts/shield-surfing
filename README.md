@@ -25,6 +25,19 @@ This mod is **very** customizable, pretty much every value can be tweaked in the
 **Server**:
 `config/shield_surfing-synced.toml`
 
+## Controls
+
+To start surfing grab a shield, **equip it in the offhand** and press the Start Surfing key (default: `C`)
+
+| Key          | Action                  |
+|--------------|-------------------------|
+| C            | Start surfing           |
+| Forward      | Push off (at low speed) |
+| Back         | Brake                   |
+| Left / Right | Turn                    |
+| Sneak        | Tuck (faster, turns less) |
+| Jump         | Jump                    |
+
 ## Custom Surfing Items
 
 Let's set up surfing for a custom shield `modid:example_shield`
