@@ -1,5 +1,5 @@
 <!--suppress HtmlDeprecatedTag, XmlDeprecatedElement -->
-<center><img alt="mod preview" src="https://upload.wikimedia.org/wikipedia/commons/7/70/Example.png"/></center>
+<center><img alt="mod icon" src="https://raw.githubusercontent.com/NuttiesNuts/shield-surfing/refs/heads/master/.github/img/surfing.png" height=50% width="50%"/></center>
 
 <center>
 <i>Ever wanted to shield surf?</i>
