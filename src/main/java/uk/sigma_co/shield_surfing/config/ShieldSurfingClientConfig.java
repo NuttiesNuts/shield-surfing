@@ -10,9 +10,9 @@ public class ShieldSurfingClientConfig {
 	public static final ModConfigSpec.DoubleValue SLOPE_ALIGNMENT;
 	public static final ModConfigSpec.DoubleValue SLOPE_LEAN;
 	public static final ModConfigSpec.DoubleValue SPRAY_PARTICLES;
-	public static final ModConfigSpec.BooleanValue VIEW_BOBBING;
-	public static final ModConfigSpec.DoubleValue ARM_SIZE;
-	public static final ModConfigSpec.DoubleValue ARM_DISTANCE;
+//	public static final ModConfigSpec.BooleanValue VIEW_BOBBING;
+//	public static final ModConfigSpec.DoubleValue ARM_SIZE;
+//	public static final ModConfigSpec.DoubleValue ARM_DISTANCE;
 	public static final ModConfigSpec.BooleanValue SHOW_WORN_GEAR;
 	public static final ModConfigSpec.BooleanValue TRICK_CAMERA;
 	public static final ModConfigSpec.DoubleValue SURF_VOLUME;
@@ -31,12 +31,12 @@ public class ShieldSurfingClientConfig {
 		SLOPE_ALIGNMENT = builder.comment("How much the surfer tilts to follow the slope, 0 is vertical and 1 is perpendicular to the slope").defineInRange("slopeAlignment", 0.5, 0, 1);
 		SLOPE_LEAN = builder.comment("How much the body leans into the hill when crossing a slope, as a fraction of the turn pose per 45 degrees of slope").defineInRange("slopeLean", 0.5, 0, 2);
 		SPRAY_PARTICLES = builder.comment("Amount of snow sprayed when turning and side stopping, 0 disables it").defineInRange("sprayParticles", 1.0, 0, 3);
-		VIEW_BOBBING = builder.comment("Keep the vanilla view bobbing while surfing. It follows the distance travelled, so at surf speeds it shakes the camera a lot").define("viewBobbing", false);
+//		VIEW_BOBBING = builder.comment("Keep the vanilla view bobbing while surfing. It follows the distance travelled, so at surf speeds it shakes the camera a lot").define("viewBobbing", false);
 		builder.pop();
 
 		builder.push("firstPerson");
-		ARM_SIZE = builder.comment("Size of the arms in first person, 1 is the size of the player model").defineInRange("armSize", 0.6, 0.3, 1.5);
-		ARM_DISTANCE = builder.comment("How far the arms are pushed away from the camera in first person, in blocks").defineInRange("armDistance", 0.1, -0.3, 0.6);
+//		ARM_SIZE = builder.comment("Size of the arms in first person, 1 is the size of the player model").defineInRange("armSize", 0.6, 0.3, 1.5);
+//		ARM_DISTANCE = builder.comment("How far the arms are pushed away from the camera in first person, in blocks").defineInRange("armDistance", 0.1, -0.3, 0.6);
 		SHOW_WORN_GEAR = builder.comment("Show the shield on your feet in first person").define("showWornGear", true);
 		TRICK_CAMERA = builder.comment("Rotate the first person camera with the body during flips and spins").define("trickCamera", true);
 		builder.pop();
@@ -52,7 +52,8 @@ public class ShieldSurfingClientConfig {
 		builder.pop();
 
 		builder.push("keybinds");
-		KEYBIND_TYPE = builder.comment("Type of keybind: TOGGLE or HOLD").defineEnum("keybindType", KeybindType.HOLD);
+		KEYBIND_TYPE = builder.comment("Type of keybind: TOGGLE or HOLD").defineEnum("keybindType", KeybindType.TOGGLE);
+		builder.pop();
 
 		SPEC = builder.build();
 	}

@@ -53,7 +53,7 @@ public class ShieldSurfingConfig {
 	public static final ModConfigSpec.DoubleValue BRAKE_STRENGTH;
 	public static final ModConfigSpec.DoubleValue SIDE_BRAKE_STRENGTH;
 	public static final ModConfigSpec.DoubleValue SIDE_BRAKE_TURN_SPEED;
-	public static final ModConfigSpec.BooleanValue SNOWBOARD_PUSH;
+	public static final ModConfigSpec.BooleanValue BOARD_PUSH;
 	public static final ModConfigSpec.DoubleValue PUSH_STRENGTH;
 	public static final ModConfigSpec.DoubleValue PUSH_MAX_SPEED;
 	public static final ModConfigSpec.IntValue PUSH_COOLDOWN;
@@ -87,21 +87,36 @@ public class ShieldSurfingConfig {
 		builder.pop();
 
 		builder.push("surfaces");
+		builder.push("snow");
 		SNOW_FRICTION = builder.defineInRange("snowFriction", 0.0015, 0, 1);
 		SNOW_GRIP = builder.defineInRange("snowGrip", 0.3, 0, 1);
 		SNOW_EDGE_HOLD = builder.defineInRange("snowEdgeHold", 0.04, 0, 1);
+		builder.pop();
+
+		builder.push("sand");
 		SAND_FRICTION = builder.defineInRange("sandFriction", 0.0015, 0, 1);
 		SAND_GRIP = builder.defineInRange("sandGrip", 0.3, 0, 1);
 		SAND_EDGE_HOLD = builder.defineInRange("sandEdgeHold", 0.04, 0, 1);
+		builder.pop();
+
+		builder.push("grass");
 		GRASS_FRICTION = builder.defineInRange("grassFriction", 0.0015, 0, 1);
 		GRASS_GRIP = builder.defineInRange("grassGrip", 0.3, 0, 1);
 		GRASS_EDGE_HOLD = builder.defineInRange("grassEdgeHold", 0.04, 0, 1);
+		builder.pop();
+
+		builder.push("ice");
 		ICE_FRICTION = builder.defineInRange("iceFriction", 0.0004, 0, 1);
 		ICE_GRIP = builder.defineInRange("iceGrip", 0.02, 0, 1);
 		ICE_EDGE_HOLD = builder.defineInRange("iceEdgeHold", 0.0005, 0, 1);
+		builder.pop();
+
+		builder.push("ground");
 		GROUND_FRICTION = builder.defineInRange("groundFriction", 0.04, 0, 1);
 		GROUND_GRIP = builder.defineInRange("groundGrip", 0.6, 0, 1);
 		GROUND_EDGE_HOLD = builder.defineInRange("groundEdgeHold", 0.06, 0, 1);
+		builder.pop();
+
 		builder.pop();
 
 		builder.push("wear");
@@ -116,7 +131,7 @@ public class ShieldSurfingConfig {
 		builder.push("crash");
 		CRASH_MIN_SPEED = builder.comment("Speed lost in a wall hit, in blocks per tick, above which the surfer takes damage").defineInRange("crashMinSpeed", 0.5, 0, 8);
 		CRASH_DAMAGE_MULTIPLIER = builder.comment("Damage per block per tick of speed lost above the threshold").defineInRange("crashDamageMultiplier", 15.0, 0, 1000);
-		SOFT_CRASH_MULTIPLIER = builder.comment("Damage multiplier when hitting blocks in the carver:soft_crash tag").defineInRange("softCrashMultiplier", 0.2, 0, 1);
+		SOFT_CRASH_MULTIPLIER = builder.comment("Damage multiplier when hitting blocks in the shield_surfing:soft_crash tag").defineInRange("softCrashMultiplier", 0.2, 0, 1);
 		CRASH_WEAR = builder.comment("Durability lost per point of crash damage").defineInRange("crashWear", 1.0, 0, 100);
 		builder.pop();
 
@@ -130,7 +145,7 @@ public class ShieldSurfingConfig {
 		BRAKE_STRENGTH = builder.comment("Snowplow deceleration").defineInRange("brakeStrength", 0.03, 0, 1);
 		SIDE_BRAKE_STRENGTH = builder.comment("Side stop deceleration").defineInRange("sideBrakeStrength", 0.05, 0, 1);
 		SIDE_BRAKE_TURN_SPEED = builder.comment("How fast rotate sideways during a side stop, in degrees per tick").defineInRange("sideBrakeTurnSpeed", 12.0, 0, 90);
-		SNOWBOARD_PUSH = builder.comment("Whether snowboards can push forward").define("snowboardPush", true);
+		BOARD_PUSH = builder.comment("Whether boards can push forward").define("boardPush", true);
 		PUSH_STRENGTH = builder.defineInRange("pushStrength", 0.07, 0, 1);
 		PUSH_MAX_SPEED = builder.comment("Pushing only works below this speed").defineInRange("pushMaxSpeed", 0.3, 0, 4);
 		PUSH_COOLDOWN = builder.comment("Ticks between two pushes").defineInRange("pushCooldown", 10, 0, 200);
