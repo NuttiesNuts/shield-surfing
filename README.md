@@ -7,19 +7,23 @@
 
 ---
 
-This mod allows the user to perform shield surfing with any items in the `#shield_surfing:surfable_items` tag.
+This mod allows the user to perform shield surfing like seen in The Legend of Zelda: BOTW.
 - Perform tricks & spins
-- Some shields have special abilities
+- Different kinds of shields some with special abilities
 - Surf with your buddies in style
 
-This mod is very customizable, pretty much every value can be tweaked in the configs:
+Blocks can be added to the respective surface tag in `data/shield_surfing/tags/block` respectively:
+- `surf_snow.json`
+- `surf_sand.json`
+- `surf_grass.json`
+- `surf_ice.json`
+
+This mod is **very** customizable, pretty much every value can be tweaked in the configs:
 
 **Client**:
 `config/shield_surfing-client.toml`
 **Server**:
 `config/shield_surfing-synced.toml`
-
----
 
 ## Custom Surfing Items
 
