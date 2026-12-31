@@ -19,11 +19,8 @@ import org.slf4j.LoggerFactory;
 import uk.sigma_co.shield_surfing.config.ShieldSurfingConfig;
 import uk.sigma_co.shield_surfing.data_attachment.SurfingDataAttachmentTypes;
 import uk.sigma_co.shield_surfing.item.ShieldSurfingItems;
-import uk.sigma_co.shield_surfing.networking.protocol.ClientboundSurfStatePacket;
+import uk.sigma_co.shield_surfing.networking.protocol.*;
 import uk.sigma_co.shield_surfing.networking.ShieldSurfingPackets;
-import uk.sigma_co.shield_surfing.networking.protocol.ServerboundSurfBailPacket;
-import uk.sigma_co.shield_surfing.networking.protocol.ServerboundSurfCrashPacket;
-import uk.sigma_co.shield_surfing.networking.protocol.ServerboundSurfStatePacket;
 import uk.sigma_co.shield_surfing.physics.SurfPhysics;
 import uk.sigma_co.shield_surfing.sound.ShieldSurfingSounds;
 import uk.sigma_co.shield_surfing.util.MthUtil;
@@ -56,6 +53,9 @@ public class ShieldSurfing implements ModInitializer {
 			float turn = MthUtil.clamp(packet.turn(), -1, 1);
 			SurfPhysics.state(player).applyRemote(heading, turn, packet.flags());
 			sendToPlayersTrackingEntityAndSelf(player, new ClientboundSurfStatePacket(player.getId(), heading, turn, packet.flags()));
+		});
+		ServerPlayNetworking.registerGlobalReceiver(ServerboundWantsToSurfPacket.TYPE, (packet, context) -> {
+			context.player().setAttached(SurfingDataAttachmentTypes.WANTS_TO_SURF, packet.wantsToSurf());
 		});
 		ServerPlayNetworking.registerGlobalReceiver(ServerboundSurfCrashPacket.TYPE, (packet, context) -> {
 			if(context.player() instanceof ServerPlayer player) SurfPhysics.handleCrash(player, packet.impact());

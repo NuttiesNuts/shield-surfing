@@ -96,7 +96,8 @@ public class SurfPhysics {
 	}
 
 	public static boolean isSurfing(Player player) {
-		return canSurf(player) && state(player).wantsToSurf;
+		return player.getAttachedOrElse(SurfingDataAttachmentTypes.WANTS_TO_SURF, false)
+			&& canSurf(player);
 	}
 
 	public static void tick(Player player) {
