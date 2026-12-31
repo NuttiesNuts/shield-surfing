@@ -48,4 +48,6 @@ Let's set up surfing for a custom shield `modid:example_shield`
 
 ---
 
-A huge special thanks to [LIUKRAST](https://modrinth.com/user/LIUKRAST) for making the **Carver: Skis** mod which this mod is based on! Amazing coder ❤️
+A huge special thanks to [LIUKRAST](https://modrinth.com/user/LIUKRAST) for making the **Carver: Skis** mod which this mod is based on! Amazing mod developer.
+
+[![skibidi](https://raw.githubusercontent.com/ModFest/art/refs/heads/v2/badge/svg/sidequest/cozy.svg)](https://modfest.net/sidequest)
