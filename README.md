@@ -21,4 +21,27 @@ This mod is very customizable, pretty much every value can be tweaked in the con
 
 ---
 
+## Custom Surfing Items
+
+Let's set up surfing for a custom shield `modid:example_shield`
+> [!NOTE]
+> This guide assumes you already have a custom shield item with respective models.
+
+- Duplicate your model file and add `_surfing` at the end. `example_shield_surfing.json` must be in the same folder as the normal `example_shield.json` model
+- Create a new client item JSON in `assets/modid/items` with the item name and `_surfing` at the end
+
+`assets/modid/items/example_shield_surfing.json`
+```JSON 
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "modid:item/example_shield_surfing"
+	}
+}
+```
+- Move, rotate or edit the surfing model completely (e.g. using BlockBench)
+- Add your item to the `#c:shields` tag. If your item is not a shield, but you still want to make it surfable, then add it directly to the `#shield_surfing:surfable_items` tag
+
+---
+
 A huge special thanks to [LIUKRAST](https://modrinth.com/user/LIUKRAST) for making the **Carver: Skis** mod which this mod is based on! Amazing coder ❤️
