@@ -403,7 +403,7 @@ public class SurfPhysics {
 
 		boolean pushed = false;
 		double pushMax = ShieldSurfingConfig.PUSH_MAX_SPEED.get();
-		if(state.inputForward && !braking && state.pushCooldown == 0 && isWearingSurfable(player) && ShieldSurfingConfig.SNOWBOARD_PUSH.get() && vf * vf + vl * vl < pushMax * pushMax) {
+		if(state.inputForward && !braking && state.pushCooldown == 0 && isWearingSurfable(player) && ShieldSurfingConfig.BOARD_PUSH.get() && vf * vf + vl * vl < pushMax * pushMax) {
 			vf = Math.max(vf, Math.min(vf + ShieldSurfingConfig.PUSH_STRENGTH.get(), pushMax));
 			state.pushCooldown = ShieldSurfingConfig.PUSH_COOLDOWN.get();
 			pushed = true;
