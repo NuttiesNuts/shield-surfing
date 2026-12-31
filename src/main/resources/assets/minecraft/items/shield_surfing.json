@@ -1,6 +1,6 @@
 {
 	"model": {
 		"type": "minecraft:model",
-		"model": "shield_surfing:item/shield_surfing"
+		"model": "minecraft:item/shield_surfing"
 	}
 }
