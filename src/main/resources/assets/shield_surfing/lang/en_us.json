@@ -127,5 +127,9 @@
 	"subtitles.shield_surfing.surf.land": "Surfer lands",
 	"subtitles.shield_surfing.surf.crash": "Surfer crashes",
 
+	"stat.shield_surfing.distance_traveled": "Distance Surfed",
+	"stat.shield_surfing.successful_tricks": "Successful Tricks",
+	"stat.shield_surfing.times_crashed": "Times Crashed",
+
 	"enchantment.shield_surfing.frost_surfer": "Frost Surfer"
 }

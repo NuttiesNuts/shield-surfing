@@ -6,7 +6,8 @@
   "mixins": [
     "LivingEntityMixin",
     "PlayerMixin",
-    "PowderSnowBlockMixin"
+    "PowderSnowBlockMixin",
+    "ServerPlayerMixin"
   ],
   "client": [
     "client.AvatarRendererMixin",

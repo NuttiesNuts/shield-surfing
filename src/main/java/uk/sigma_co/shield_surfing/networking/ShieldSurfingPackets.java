@@ -11,6 +11,7 @@ public class ShieldSurfingPackets {
 		PayloadTypeRegistry.serverboundPlay().register(ServerboundWantsToSurfPacket.TYPE, ServerboundWantsToSurfPacket.STREAM_CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(ServerboundSurfCrashPacket.TYPE, ServerboundSurfCrashPacket.STREAM_CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(ServerboundSurfBailPacket.TYPE, ServerboundSurfBailPacket.STREAM_CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(ServerboundSurfCleanLandingPacket.TYPE, ServerboundSurfCleanLandingPacket.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(ClientboundSurfStatePacket.TYPE, ClientboundSurfStatePacket.STREAM_CODEC);
 	}
 }

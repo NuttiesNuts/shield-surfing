@@ -24,6 +24,7 @@ import uk.sigma_co.shield_surfing.networking.protocol.*;
 import uk.sigma_co.shield_surfing.networking.ShieldSurfingPackets;
 import uk.sigma_co.shield_surfing.physics.SurfPhysics;
 import uk.sigma_co.shield_surfing.sound.ShieldSurfingSounds;
+import uk.sigma_co.shield_surfing.stats.ShieldSurfingStats;
 import uk.sigma_co.shield_surfing.util.MthUtil;
 
 public class ShieldSurfing implements ModInitializer {
@@ -42,6 +43,7 @@ public class ShieldSurfing implements ModInitializer {
 		ShieldSurfingPackets.initialize();
 		ShieldSurfingSounds.initialize();
 		ShieldSurfingEnchantmentEffects.initialize();
+		ShieldSurfingStats.initialize();
 
 		EntityTrackingEvents.START_TRACKING.register((trackedEntity, entity) -> {
 			if(entity instanceof ServerPlayer tracker && trackedEntity instanceof Player target) SurfPhysics.startTracking(tracker, target);
@@ -64,6 +66,9 @@ public class ShieldSurfing implements ModInitializer {
 		});
 		ServerPlayNetworking.registerGlobalReceiver(ServerboundSurfBailPacket.TYPE, (packet, context) -> {
 			SurfPhysics.handleBail(context.player());
+		});
+		ServerPlayNetworking.registerGlobalReceiver(ServerboundSurfCleanLandingPacket.TYPE, (packet, context) -> {
+			context.player().awardStat(ShieldSurfingStats.SUCCESSFUL_TRICKS);
 		});
 		ClientPlayNetworking.registerGlobalReceiver(ClientboundSurfStatePacket.TYPE, (packet, context) -> {
 			if(!(context.player().level().getEntity(packet.entityId()) instanceof Player player) || player.isLocalPlayer()) return;

@@ -32,11 +32,9 @@ import uk.sigma_co.shield_surfing.config.ShieldSurfingClientConfig;
 import uk.sigma_co.shield_surfing.config.ShieldSurfingConfig;
 import uk.sigma_co.shield_surfing.damage_types.ShieldSurfingDamageTypes;
 import uk.sigma_co.shield_surfing.data_attachment.SurfingDataAttachmentTypes;
-import uk.sigma_co.shield_surfing.networking.protocol.ClientboundSurfStatePacket;
-import uk.sigma_co.shield_surfing.networking.protocol.ServerboundSurfBailPacket;
-import uk.sigma_co.shield_surfing.networking.protocol.ServerboundSurfCrashPacket;
-import uk.sigma_co.shield_surfing.networking.protocol.ServerboundSurfStatePacket;
+import uk.sigma_co.shield_surfing.networking.protocol.*;
 import uk.sigma_co.shield_surfing.sound.ShieldSurfingSounds;
+import uk.sigma_co.shield_surfing.stats.ShieldSurfingStats;
 
 public class SurfPhysics {
 	private static final Identifier STEP_HEIGHT_MODIFIER = ShieldSurfing.id("surf_step_height");
@@ -196,7 +194,14 @@ public class SurfPhysics {
 		Vec3 after = player.getDeltaMovement();
 		double vy = player.verticalCollision && !player.verticalCollisionBelow ? Math.min(velocity.y, 0) : velocity.y;
 		player.setDeltaMovement(after.x, vy, after.z);
-		if(!wasGrounded && player.onGround() && !cleanLanding(state, SurfSurface.at(player))) bail(player);
+		if(!wasGrounded && player.onGround()) {
+			if (!cleanLanding(state, SurfSurface.at(player))) {
+				bail(player);
+			}  else if (Math.abs(state.flip) >= 180 || Math.abs(state.spin) >= 180) {
+				ClientPlayNetworking.send(ServerboundSurfCleanLandingPacket.INSTANCE);
+			}
+
+		}
 
 		updateVisualOffset(player, state, (float) displacement);
 		state.flags = (tucking ? SurfState.FLAG_TUCK : 0)
@@ -251,7 +256,9 @@ public class SurfPhysics {
 
 	private static void detectCrash(SurfState state, Vec3 before, Vec3 after) {
 		float impact = crashImpact(state, before, after);
-		if(impact > 0) ClientPlayNetworking.send(new ServerboundSurfCrashPacket(impact));
+		if(impact > 0) {
+			ClientPlayNetworking.send(new ServerboundSurfCrashPacket(impact));
+		}
 	}
 
 	public static float crashImpact(SurfState state, Vec3 before, Vec3 after) {
@@ -265,6 +272,7 @@ public class SurfPhysics {
 		if(!Float.isFinite(reportedImpact) || reportedImpact <= 0 || !isSurfing(player)) return;
 		SurfState state = state(player);
 		state.pendingCrashImpact = Math.max(state.pendingCrashImpact, reportedImpact);
+		player.awardStat(ShieldSurfingStats.TIMES_CRASHED);
 	}
 
 	private static void resolveCrash(Player player, SurfState state) {
