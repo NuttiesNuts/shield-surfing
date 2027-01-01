@@ -18,6 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import uk.sigma_co.shield_surfing.config.ShieldSurfingConfig;
 import uk.sigma_co.shield_surfing.data_attachment.SurfingDataAttachmentTypes;
+import uk.sigma_co.shield_surfing.enchantment.effect.ShieldSurfingEnchantmentEffects;
 import uk.sigma_co.shield_surfing.item.ShieldSurfingItems;
 import uk.sigma_co.shield_surfing.networking.protocol.*;
 import uk.sigma_co.shield_surfing.networking.ShieldSurfingPackets;
@@ -40,6 +41,7 @@ public class ShieldSurfing implements ModInitializer {
 		ShieldSurfingItems.initialize();
 		ShieldSurfingPackets.initialize();
 		ShieldSurfingSounds.initialize();
+		ShieldSurfingEnchantmentEffects.initialize();
 
 		EntityTrackingEvents.START_TRACKING.register((trackedEntity, entity) -> {
 			if(entity instanceof ServerPlayer tracker && trackedEntity instanceof Player target) SurfPhysics.startTracking(tracker, target);

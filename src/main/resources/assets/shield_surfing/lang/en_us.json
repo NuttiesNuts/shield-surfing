@@ -77,7 +77,7 @@
 	"shield_surfing.configuration.spinSpeed": "Spin speed",
 	"shield_surfing.configuration.trickAcceleration": "Trick acceleration",
 	"shield_surfing.configuration.landingTolerance": "Landing tolerance",
-	"carver.configuration.jumpLift": "Jump lift",
+	"shield_surfing.configuration.jumpLift": "Jump lift",
 	"shield_surfing.configuration.bailDamage": "Bad landing damage",
 	"shield_surfing.configuration.bailSpeedKept": "Speed kept after a bad landing",
 
@@ -125,5 +125,7 @@
 	"subtitles.shield_surfing.surf.brake": "Board skids",
 	"subtitles.shield_surfing.surf.push": "Surfer pushes off",
 	"subtitles.shield_surfing.surf.land": "Surfer lands",
-	"subtitles.shield_surfing.surf.crash": "Surfer crashes"
+	"subtitles.shield_surfing.surf.crash": "Surfer crashes",
+
+	"enchantment.shield_surfing.frost_surfer": "Frost Surfer"
 }

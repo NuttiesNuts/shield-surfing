@@ -18,9 +18,8 @@ public class ShieldSurfingItemTagProvider extends FabricTagsProvider.ItemTagsPro
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		builder(ShieldSurfingTags.SURFABLE_ITEMS)
-			.forceAddTag(ConventionalItemTags.SHIELD_TOOLS);
-		builder(ConventionalItemTags.SHIELD_TOOLS)
-			.add(ResourceKey.create(Registries.ITEM, ShieldSurfing.id("knights_shield")));
+		tag(ConventionalItemTags.SHIELD_TOOLS).add(ResourceKey.create(Registries.ITEM, ShieldSurfing.id("knights_shield")));
+		tag(ShieldSurfingTags.SURFABLE_ITEMS).addTag(ConventionalItemTags.SHIELD_TOOLS);
+		tag(ShieldSurfingTags.FROST_SURFER_ENCHANTABLE).addTag(ShieldSurfingTags.SURFABLE_ITEMS);
 	}
 }

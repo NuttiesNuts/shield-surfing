@@ -5,25 +5,25 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import uk.sigma_co.shield_surfing.enchantment.ShieldSurfingEnchantments;
 
 public class SurfFrost {
-	private static final double MARGIN = 0.3;
+	private static final double MARGIN = 1;
 
 	private SurfFrost() {}
 
-	public static boolean hasFrostWalker(Player player) {
-		return player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.FROST_WALKER)
+	public static boolean hasFrostSurfer(Player player) {
+		return player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(ShieldSurfingEnchantments.FROST_SURFER)
 			.map(enchantment -> player.getItemBySlot(EquipmentSlot.OFFHAND).getEnchantments().getLevel(enchantment) > 0)
 			.orElse(false);
 	}
 
 	public static void freezePath(Player player, Vec3 motion) {
-		if(!hasFrostWalker(player)) return;
+		if(!hasFrostSurfer(player)) return;
 		var level = player.level();
 		var path = player.getBoundingBox().expandTowards(motion.x, 0, motion.z).inflate(MARGIN, 0, MARGIN);
 		int y = player.blockPosition().getY() - 1;
