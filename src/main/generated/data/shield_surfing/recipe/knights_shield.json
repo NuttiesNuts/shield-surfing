@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "#minecraft:wooden_tool_materials",
+    "X": "#c:ingots/iron"
+  },
+  "pattern": [
+    "XWX",
+    "XXX",
+    " X "
+  ],
+  "result": {
+    "id": "shield_surfing:knights_shield"
+  }
+}

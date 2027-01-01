@@ -112,7 +112,7 @@ public class ShieldSurfingConfig {
 		builder.pop();
 
 		builder.push("ground");
-		GROUND_FRICTION = builder.defineInRange("groundFriction", 0.04, 0, 1);
+		GROUND_FRICTION = builder.defineInRange("groundFriction", 0.004, 0, 1);
 		GROUND_GRIP = builder.defineInRange("groundGrip", 0.6, 0, 1);
 		GROUND_EDGE_HOLD = builder.defineInRange("groundEdgeHold", 0.06, 0, 1);
 		builder.pop();

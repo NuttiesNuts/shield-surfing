@@ -12,6 +12,10 @@ This mod allows the user to perform shield surfing like seen in The Legend of Ze
 - Different kinds of shields some with special abilities
 - Surf with your buddies in style
 
+Alongside surfing, you can harness the power of magic to enchant your shields with the **Frost Surfer** enchantment!
+
+---
+
 Blocks can be added to the respective surface tag in `data/shield_surfing/tags/block` respectively:
 - `surf_snow.json`
 - `surf_sand.json`
