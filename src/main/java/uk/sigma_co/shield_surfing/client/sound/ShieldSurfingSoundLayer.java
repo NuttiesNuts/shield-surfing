@@ -14,9 +14,10 @@ public enum ShieldSurfingSoundLayer {
     GLIDE(ShieldSurfingSounds.SURF_GLIDE) {
         @Override
         float volume(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
-            if(!ctx.grounded() || ctx.surface() == SurfSurface.ICE) return 0;
+            if(!ctx.grounded() || (ctx.surface() != SurfSurface.SNOW && ctx.surface() != SurfSurface.GRASS)) return 0;
             float v = speedFactor(ctx.speed(), 0.8f) * (1 - 0.4f * ctx.carve());
-            return ctx.surface() == SurfSurface.GROUND ? v * 0.5f : v;
+            //return ctx.surface() == SurfSurface.GROUND ? v * 0.5f : v;
+			return v;
         }
 
         @Override
@@ -48,6 +49,30 @@ public enum ShieldSurfingSoundLayer {
             return 0.9f + 0.3f * speedFactor(ctx.speed(), 1.2f);
         }
     },
+	SAND(ShieldSurfingSounds.SURF_SAND) {
+		@Override
+		float volume(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			if(!ctx.grounded() || ctx.surface() != SurfSurface.SAND) return 0;
+			return speedFactor(ctx.speed(), 0.8f);
+		}
+
+		@Override
+		float pitch(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			return 0.9f + 0.3f * speedFactor(ctx.speed(), 1.2f);
+		}
+	},
+	GROUND(ShieldSurfingSounds.SURF_GROUND) {
+		@Override
+		float volume(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			if(!ctx.grounded() || ctx.surface() != SurfSurface.GROUND) return 0;
+			return speedFactor(ctx.speed(), 0.8f);
+		}
+
+		@Override
+		float pitch(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			return 0.9f + 0.3f * speedFactor(ctx.speed(), 1.2f);
+		}
+	},
     BRAKE(ShieldSurfingSounds.SURF_BRAKE) {
         @Override
         float volume(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {

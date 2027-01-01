@@ -110,7 +110,20 @@
 	"death.attack.shield_surfing.surfCrash": "%1$s surfed into a wall",
 	"death.attack.shield_surfing.surfCrash.player": "%1$s surfed into a wall whilst trying to escape %2$s",
 
+	"key.category.shield_surfing.shield_surfing": "Shield Surfing",
+	"key.shield_surfing.start_surfing": "Start Surfing",
+
 	"item.shield_surfing.knights_shield": "Knight's Shield",
 
-	"tag.item.shield_surfing.surfable_items": "Surfable Items"
+	"tag.item.shield_surfing.surfable_items": "Surfable Items",
+
+	"subtitles.shield_surfing.surf.glide": "Board glides",
+	"subtitles.shield_surfing.surf.carve": "Board carves",
+	"subtitles.shield_surfing.surf.ice": "Board scrapes ice",
+	"subtitles.shield_surfing.surf.sand": "Board hisses on sand",
+	"subtitles.shield_surfing.surf.ground": "Board grinds on ground",
+	"subtitles.shield_surfing.surf.brake": "Board skids",
+	"subtitles.shield_surfing.surf.push": "Surfer pushes off",
+	"subtitles.shield_surfing.surf.land": "Surfer lands",
+	"subtitles.shield_surfing.surf.crash": "Surfer crashes"
 }

@@ -23,6 +23,24 @@
 			}
 		]
 	},
+	"surf.sand": {
+		"subtitle": "subtitles.shield_surfing.surf.sand",
+		"sounds": [
+			{
+				"name": "shield_surfing:surf_sand",
+				"stream": true
+			}
+		]
+	},
+	"surf.ground": {
+		"subtitle": "subtitles.shield_surfing.surf.ground",
+		"sounds": [
+			{
+				"name": "shield_surfing:surf_ground",
+				"stream": true
+			}
+		]
+	},
 	"surf.brake": {
 		"subtitle": "subtitles.shield_surfing.surf.brake",
 		"sounds": [
