@@ -6,12 +6,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.component.BlocksAttacks;
 
 import java.util.List;
 import java.util.Optional;
 
-public class KnightsShieldItem extends SurfItem {
+public class KnightsShieldItem extends ShieldItem {
 	public static final int DURABILITY = 512;
 	public KnightsShieldItem(Properties properties) {
 		super(properties.
