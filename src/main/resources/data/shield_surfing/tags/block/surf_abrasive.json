@@ -2,6 +2,8 @@
   "values": [
     "#minecraft:base_stone_overworld",
     "#minecraft:base_stone_nether",
+    "#c:ores",
+    "#c:stones",
     "minecraft:gravel",
     "minecraft:cobblestone",
     "minecraft:mossy_cobblestone",

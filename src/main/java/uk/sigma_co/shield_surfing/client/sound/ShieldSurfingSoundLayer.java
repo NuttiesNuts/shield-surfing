@@ -61,6 +61,30 @@ public enum ShieldSurfingSoundLayer {
 			return 0.9f + 0.3f * speedFactor(ctx.speed(), 1.2f);
 		}
 	},
+	WOOD(ShieldSurfingSounds.SURF_WOOD) {
+		@Override
+		float volume(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			if(!ctx.grounded() || ctx.surface() != SurfSurface.WOOD) return 0;
+			return speedFactor(ctx.speed(), 0.8f);
+		}
+
+		@Override
+		float pitch(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			return 0.9f + 0.3f * speedFactor(ctx.speed(), 1.2f);
+		}
+	},
+	METAL(ShieldSurfingSounds.SURF_METAL) {
+		@Override
+		float volume(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			if(!ctx.grounded() || ctx.surface() != SurfSurface.METAL) return 0;
+			return speedFactor(ctx.speed(), 0.8f);
+		}
+
+		@Override
+		float pitch(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {
+			return 0.9f + 0.3f * speedFactor(ctx.speed(), 1.2f);
+		}
+	},
 	GROUND(ShieldSurfingSounds.SURF_GROUND) {
 		@Override
 		float volume(Player player, SurfState state, ShieldSurfingSoundManager.Context ctx) {

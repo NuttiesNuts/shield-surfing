@@ -1,6 +1,7 @@
 {
   "values": [
-    "minecraft:sand",
-    "minecraft:red_sand"
+    "#c:sands",
+	"#minecraft:sand",
+	"#minecraft:concrete_powders"
   ]
 }

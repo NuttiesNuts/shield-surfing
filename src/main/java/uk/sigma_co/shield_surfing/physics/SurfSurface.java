@@ -15,12 +15,16 @@ public enum SurfSurface {
 	SAND(ShieldSurfingConfig.SAND_FRICTION, ShieldSurfingConfig.SAND_GRIP, ShieldSurfingConfig.SAND_EDGE_HOLD, ShieldSurfingConfig.SAND_WEAR),
 	GRASS(ShieldSurfingConfig.GRASS_FRICTION, ShieldSurfingConfig.GRASS_GRIP, ShieldSurfingConfig.GRASS_EDGE_HOLD, ShieldSurfingConfig.GRASS_WEAR),
 	ICE(ShieldSurfingConfig.ICE_FRICTION, ShieldSurfingConfig.ICE_GRIP, ShieldSurfingConfig.ICE_EDGE_HOLD, ShieldSurfingConfig.ICE_WEAR),
-	GROUND(ShieldSurfingConfig.GROUND_FRICTION, ShieldSurfingConfig.GROUND_GRIP, ShieldSurfingConfig.GROUND_EDGE_HOLD, ShieldSurfingConfig.GROUND_WEAR);
+	GROUND(ShieldSurfingConfig.GROUND_FRICTION, ShieldSurfingConfig.GROUND_GRIP, ShieldSurfingConfig.GROUND_EDGE_HOLD, ShieldSurfingConfig.GROUND_WEAR),
+	METAL(ShieldSurfingConfig.GROUND_FRICTION, ShieldSurfingConfig.GROUND_GRIP, ShieldSurfingConfig.GROUND_EDGE_HOLD, ShieldSurfingConfig.GROUND_WEAR),
+	WOOD(ShieldSurfingConfig.GROUND_FRICTION, ShieldSurfingConfig.GROUND_GRIP, ShieldSurfingConfig.GROUND_EDGE_HOLD, ShieldSurfingConfig.GROUND_WEAR);
 
 	public static final TagKey<Block> SURF_SNOW = TagKey.create(Registries.BLOCK, ShieldSurfing.id("surf_snow"));
 	public static final TagKey<Block> SURF_GRASS = TagKey.create(Registries.BLOCK, ShieldSurfing.id("surf_grass"));
 	public static final TagKey<Block> SURF_SAND = TagKey.create(Registries.BLOCK, ShieldSurfing.id("surf_sand"));
 	public static final TagKey<Block> SURF_ICE = TagKey.create(Registries.BLOCK, ShieldSurfing.id("surf_ice"));
+	public static final TagKey<Block> SURF_WOOD = TagKey.create(Registries.BLOCK, ShieldSurfing.id("surf_wood"));
+	public static final TagKey<Block> SURF_METAL = TagKey.create(Registries.BLOCK, ShieldSurfing.id("surf_metal"));
 	public static final TagKey<Block> SURF_ABRASIVE = TagKey.create(Registries.BLOCK, ShieldSurfing.id("surf_abrasive"));
 	public static final TagKey<Block> SOFT_CRASH = TagKey.create(Registries.BLOCK, ShieldSurfing.id("soft_crash"));
 
@@ -64,6 +68,8 @@ public enum SurfSurface {
 		if (state.is(SURF_SNOW)) return SNOW;
 		if (state.is(SURF_SAND)) return SAND;
 		if (state.is(SURF_GRASS)) return GRASS;
+		if (state.is(SURF_WOOD)) return WOOD;
+		if (state.is(SURF_METAL)) return METAL;
 		return GROUND;
 	}
 }

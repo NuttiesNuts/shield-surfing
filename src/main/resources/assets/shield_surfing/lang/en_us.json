@@ -116,12 +116,15 @@
 	"item.shield_surfing.knights_shield": "Knight's Shield",
 
 	"tag.item.shield_surfing.surfable_items": "Surfable Items",
+	"tag.item.shield_surfing.frost_surfer_enchantable": "Frost Surfer Enchantable",
 
 	"subtitles.shield_surfing.surf.glide": "Board glides",
 	"subtitles.shield_surfing.surf.carve": "Board carves",
 	"subtitles.shield_surfing.surf.ice": "Board scrapes ice",
 	"subtitles.shield_surfing.surf.sand": "Board hisses on sand",
 	"subtitles.shield_surfing.surf.ground": "Board grinds on ground",
+	"subtitles.shield_surfing.surf.metal": "Board grinds on metal",
+	"subtitles.shield_surfing.surf.wood": "Board scrapes wood",
 	"subtitles.shield_surfing.surf.brake": "Board skids",
 	"subtitles.shield_surfing.surf.push": "Surfer pushes off",
 	"subtitles.shield_surfing.surf.land": "Surfer lands",
@@ -131,5 +134,6 @@
 	"stat.shield_surfing.successful_tricks": "Successful Tricks",
 	"stat.shield_surfing.times_crashed": "Times Crashed",
 
-	"enchantment.shield_surfing.frost_surfer": "Frost Surfer"
+	"enchantment.shield_surfing.frost_surfer": "Frost Surfer",
+	"enchantment.shield_surfing.frost_surfer.desc": "Water freezes below you while surfing."
 }

@@ -1,6 +1,9 @@
 {
   "values": [
-    "minecraft:grass_block",
-    "minecraft:dirt"
+    "#minecraft:grass_blocks",
+    "#minecraft:dirt",
+    "#minecraft:leaves",
+    "#minecraft:moss_blocks",
+    "minecraft:dirt_path"
   ]
 }

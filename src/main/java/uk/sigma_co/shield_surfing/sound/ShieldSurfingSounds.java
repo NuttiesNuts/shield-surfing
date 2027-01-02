@@ -12,6 +12,8 @@ public class ShieldSurfingSounds {
 	public static final SoundEvent SURF_CARVE = registerSound("surf.carve");
 	public static final SoundEvent SURF_ICE = registerSound("surf.ice");
 	public static final SoundEvent SURF_SAND = registerSound("surf.sand");
+	public static final SoundEvent SURF_WOOD = registerSound("surf.wood");
+	public static final SoundEvent SURF_METAL = registerSound("surf.metal");
 	public static final SoundEvent SURF_GROUND = registerSound("surf.ground");
 	public static final SoundEvent SURF_BRAKE = registerSound("surf.brake");
 	public static final SoundEvent SURF_WIND = registerSound("surf.wind");

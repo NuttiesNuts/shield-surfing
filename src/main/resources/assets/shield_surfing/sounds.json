@@ -32,6 +32,24 @@
 			}
 		]
 	},
+	"surf.metal": {
+		"subtitle": "subtitles.shield_surfing.surf.metal",
+		"sounds": [
+			{
+				"name": "shield_surfing:surf_metal",
+				"stream": true
+			}
+		]
+	},
+	"surf.wood": {
+		"subtitle": "subtitles.shield_surfing.surf.wood",
+		"sounds": [
+			{
+				"name": "shield_surfing:surf_wood",
+				"stream": true
+			}
+		]
+	},
 	"surf.ground": {
 		"subtitle": "subtitles.shield_surfing.surf.ground",
 		"sounds": [
