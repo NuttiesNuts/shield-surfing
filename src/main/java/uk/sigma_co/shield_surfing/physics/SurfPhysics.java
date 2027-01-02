@@ -441,8 +441,10 @@ public class SurfPhysics {
 		if(player.onGround()) {
 			double surface = new SurfTerrain(player).height(player.getX(), player.getZ());
 			float blend = Math.clamp((float) player.getDeltaMovement().horizontalDistance() / VISUAL_BLEND_SPEED, 0, 1);
-			target = blend * Math.clamp((float) (surface - player.getY()), -MAX_GROUND_VISUAL_OFFSET, MAX_GROUND_VISUAL_OFFSET);
-		}
+			float difference = (float) (surface - player.getY());
+			if (difference > -0.5f) {
+				target = blend * Math.clamp(difference, -MAX_GROUND_VISUAL_OFFSET, MAX_GROUND_VISUAL_OFFSET);
+			}		}
 		float offset = state.visualOffset - displacement;
 		offset += (target - offset) * ShieldSurfingConfig.VISUAL_SMOOTHING.get().floatValue();
 		state.visualOffset = Math.clamp(offset, -MAX_VISUAL_OFFSET, MAX_VISUAL_OFFSET);
