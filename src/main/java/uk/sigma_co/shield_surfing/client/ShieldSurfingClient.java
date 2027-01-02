@@ -13,6 +13,7 @@ import uk.sigma_co.shield_surfing.ShieldSurfing;
 import uk.sigma_co.shield_surfing.client.rendering.FirstPersonRenderer;
 import uk.sigma_co.shield_surfing.client.rendering.SurfableLayer;
 import uk.sigma_co.shield_surfing.client.sound.ShieldSurfingSoundManager;
+import uk.sigma_co.shield_surfing.client.trail.SurfTrails;
 import uk.sigma_co.shield_surfing.config.ShieldSurfingClientConfig;
 
 public class ShieldSurfingClient implements ClientModInitializer {
@@ -28,7 +29,13 @@ public class ShieldSurfingClient implements ClientModInitializer {
 			}
 		});
 
-		ClientTickEvents.END_CLIENT_TICK.register((client) -> ShieldSurfingSoundManager.tick());
-		LevelRenderEvents.COLLECT_SUBMITS.register((context) -> FirstPersonRenderer.submit(context));
+		ClientTickEvents.END_CLIENT_TICK.register((client) -> {
+				ShieldSurfingSoundManager.tick();
+				SurfTrails.tick();
+			});
+		LevelRenderEvents.COLLECT_SUBMITS.register((context) -> {
+			FirstPersonRenderer.submit(context);
+			SurfTrails.submit(context);
+		});
 	}
 }
